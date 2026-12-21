@@ -129,7 +129,7 @@ const deleteOpen = ref(false)
 
 @media (max-width: 899px) {
   .settings {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 

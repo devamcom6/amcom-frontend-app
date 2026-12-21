@@ -37,7 +37,7 @@ const year = new Date().getFullYear()
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <AppLogo :size="52" />
+          <AppLogo wordmark />
           <p class="footer__about">{{ COMPANY.description }}</p>
         </div>
         <nav v-for="col in columns" :key="col.title" class="footer__col" :aria-label="col.title">
@@ -52,9 +52,9 @@ const year = new Date().getFullYear()
           <h2 class="footer__heading">Contact</h2>
           <ul role="list" class="footer__contact">
             <li><AppIcon name="map-pin" :size="16" /><span>{{ COMPANY.address }}</span></li>
-            <li>
+            <li v-for="phone in COMPANY.phones" :key="phone.tel">
               <AppIcon name="phone" :size="16" />
-              <a :href="`tel:${COMPANY.phone.replace(/[^+\d]/g, '')}`" class="footer__link">{{ COMPANY.phone }}</a>
+              <a :href="`tel:${phone.tel}`" class="footer__link">{{ phone.label }}</a>
             </li>
             <li>
               <AppIcon name="mail" :size="16" />
@@ -207,7 +207,7 @@ const year = new Date().getFullYear()
   }
 
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     border-bottom: 1px solid var(--color-border);
   }

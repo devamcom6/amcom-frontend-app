@@ -132,6 +132,9 @@ const primary = computed(() => props.columns.find((c) => c.primary) ?? props.col
 
 <style scoped>
 .table-wrap {
+  /* Makes this scroll box the anchor for absolutely-positioned children (e.g. screen-reader-only
+     labels), so they scroll inside it instead of escaping and widening the whole page. */
+  position: relative;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-bg);
@@ -237,7 +240,15 @@ const primary = computed(() => props.columns.find((c) => c.primary) ?? props.col
 
   .table tbody {
     display: grid;
+    /* One column that may shrink to the screen width (a plain grid column grows to fit
+       its widest content, e.g. a long un-wrapped FAQ answer). */
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  /* Let cell contents shrink inside the card so long text truncates with "…" instead of overflowing. */
+  .table td > * {
+    min-width: 0;
   }
 
   .table tbody tr {

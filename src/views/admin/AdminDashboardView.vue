@@ -261,7 +261,7 @@ a.queue__item:hover {
 
 .dist__row {
   display: grid;
-  grid-template-columns: 80px 1fr 40px;
+  grid-template-columns: 80px minmax(0, 1fr) 40px;
   align-items: center;
   gap: 10px;
   font-size: var(--text-sm);
@@ -332,13 +332,13 @@ a.queue__item:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dash__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 599px) {
   .dash__tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

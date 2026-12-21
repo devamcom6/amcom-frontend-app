@@ -159,7 +159,10 @@ rect:focus {
 }
 
 .chart__axis span {
-  flex: 1;
+  /* Equal-width slot per bar; min-width: 0 lets slots shrink below the label's text width
+     on narrow screens instead of pushing the last labels off the edge. */
+  flex: 1 1 0;
+  min-width: 0;
   text-align: center;
   white-space: nowrap;
 }

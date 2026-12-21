@@ -10,10 +10,16 @@ export interface ContactFormValues extends Record<string, unknown> {
   phone: string
   alt_phone: string
   note: string
+  /** Only used when the `referrer` prop is on (buyback interest form). */
+  referrer_name?: string
+  referrer_phone?: string
 }
 
-/** "Personal Information" step for interest submissions. */
-defineProps<{ form: FormApi<ContactFormValues> }>()
+/**
+ * "Personal Information" step for interest submissions.
+ * `referrer` shows the optional "Referrer's Name / Phone" fields from the Figma buyback design.
+ */
+defineProps<{ form: FormApi<ContactFormValues>; referrer?: boolean }>()
 </script>
 
 <template>
@@ -62,6 +68,27 @@ defineProps<{ form: FormApi<ContactFormValues> }>()
         @blur="form.touch('alt_phone')"
       />
     </div>
+    <div v-if="referrer" class="contact-form__row contact-form__row--referrer">
+      <AppInput
+        v-model="form.values.referrer_name"
+        label="Referrer's Name"
+        optional
+        placeholder="Enter Name"
+        size="lg"
+        :error="form.errors.referrer_name"
+        @blur="form.touch('referrer_name')"
+      />
+      <AppInput
+        v-model="form.values.referrer_phone"
+        label="Referrer's Phone"
+        optional
+        type="tel"
+        placeholder="Enter phone number"
+        size="lg"
+        :error="form.errors.referrer_phone"
+        @blur="form.touch('referrer_phone')"
+      />
+    </div>
     <AppTextarea v-model="form.values.note" label="Note" optional placeholder="Enter note" :maxlength="1000" :error="form.errors.note" />
   </div>
 </template>
@@ -74,7 +101,16 @@ defineProps<{ form: FormApi<ContactFormValues> }>()
 
 .contact-form__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
+}
+
+/* Phones: the referrer fields go one under the other (as in Figma) so their long labels don't wrap or misalign.
+   Only this row changes; the Phone / Alt phone row keeps its existing layout. */
+@media (max-width: 767px) {
+  .contact-form__row--referrer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 }
 </style>

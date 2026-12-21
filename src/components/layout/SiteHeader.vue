@@ -38,9 +38,9 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
 </script>
 
 <template>
-  <header class="header">
+  <header class="header" :class="{ 'header--guest': !auth.isAuthenticated }">
     <div class="header__inner container">
-      <AppLogo :size="52" class="header__logo" />
+      <AppLogo wordmark class="header__logo" />
 
       <nav class="header__nav" aria-label="Primary">
         <RouterLink to="/buyback" class="nav-link" :class="{ 'is-active': navActive === 'buyback' }">Buyback</RouterLink>
@@ -127,9 +127,22 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+  border-bottom: 1px solid var(--color-nav-border);
+}
+
+/*
+ * The frosted-glass background lives on a pseudo-element, not on .header itself.
+ * An element with `backdrop-filter` becomes the positioning reference for every
+ * `position: fixed` child — which squashed the full-screen mobile menu into the
+ * 76px-tall header. Keeping the filter here leaves the menu free to fill the screen.
+ */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: saturate(160%) blur(8px);
-  border-bottom: 1px solid var(--color-nav-border);
 }
 
 .header__inner {
@@ -319,11 +332,6 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
     display: inline-grid;
   }
 
-  .header__logo :deep(img) {
-    width: 36px;
-    height: 36px;
-  }
-
   .header__logo {
     margin-left: 0;
   }
@@ -331,6 +339,29 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
 
 @media (min-width: 768px) and (max-width: 959px) {
   .header__actions .hide-mobile {
+    display: inline-flex;
+  }
+}
+
+/*
+ * Logged-out visitors see two extra items (About us, plus the Login / Get started buttons). With the full
+ * AMCOM wordmark logo there is no room for all of them below 1366px, so the links overlapped the buttons.
+ * Between 960px and 1365px they now get the menu button, exactly like tablets. Logged-in visitors are unchanged.
+ */
+@media (min-width: 960px) and (max-width: 1365px) {
+  .header--guest .header__nav {
+    display: none;
+  }
+
+  .header--guest .header__burger {
+    display: inline-grid;
+  }
+
+  .header--guest .header__logo {
+    margin-left: 0;
+  }
+
+  .header--guest .header__actions .hide-mobile {
     display: inline-flex;
   }
 }

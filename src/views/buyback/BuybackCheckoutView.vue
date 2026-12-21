@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import AppAlert from '@/components/base/AppAlert.vue'
 import AppButton from '@/components/base/AppButton.vue'
 import AppErrorState from '@/components/base/AppErrorState.vue'
 import AppModal from '@/components/base/AppModal.vue'
@@ -49,7 +48,12 @@ const step = computed<Step>(() => {
 const orderId = computed(() => Number(route.query.order) || null)
 const isInterest = computed(() => estate.value?.checkout_mode === 'interest')
 
-const steps = computed(() => (isInterest.value ? ['Select Plot & Plan', 'Personal Information'] : ['Select plot', 'Review and sign', 'Payment']))
+// Figma: the interest flow's first step reads "Select Plot & Plan" while active and "Select plot" once done.
+const steps = computed(() =>
+  isInterest.value
+    ? [step.value === 'plot' ? 'Select Plot & Plan' : 'Select plot', 'Personal Information']
+    : ['Select plot', 'Review and sign', 'Payment'],
+)
 const stepIndex = computed(() => ({ plot: 0, details: 1, agreement: 1, payment: 2 })[step.value])
 
 function goStep(next: Step, extra: Record<string, string | number> = {}) {
@@ -128,6 +132,8 @@ const contactForm = useForm<ContactFormValues>(
     email: auth.user?.email ?? '',
     phone: auth.user?.phone ?? '',
     alt_phone: '',
+    referrer_name: '',
+    referrer_phone: '',
     note: '',
   },
   {
@@ -136,6 +142,7 @@ const contactForm = useForm<ContactFormValues>(
       email: [required('Enter your email address.'), email()],
       phone: [required('Enter a phone number.'), phone()],
       alt_phone: [phone()],
+      referrer_phone: [phone()],
     },
   },
 )
@@ -150,6 +157,8 @@ async function submitInterest() {
         tenure_months: draft.tenure!,
         ...contactForm.values,
         alt_phone: contactForm.values.alt_phone || null,
+        referrer_name: contactForm.values.referrer_name?.trim() || null,
+        referrer_phone: contactForm.values.referrer_phone || null,
         note: contactForm.values.note || null,
       }),
     )
@@ -274,10 +283,6 @@ function onBack(e: MouseEvent) {
   >
     <!-- STEP 1: plot & tenure -->
     <template v-if="step === 'plot'">
-      <AppAlert v-if="estate.max_plots_per_order > 1" tone="neutral" class="hint">
-        You can select up to {{ estate.max_plots_per_order }} plots in {{ estate.name }}.
-      </AppAlert>
-
       <div v-if="!isMobile">
         <AppSkeleton v-if="plotsLoading && !plots" height="320px" />
         <PlotGrid v-else v-model="draft.plotIds" :plots="plots ?? []" :max="estate.max_plots_per_order" @limit="ui.warning(`You can select up to ${estate.max_plots_per_order} plots per order.`)" />
@@ -310,7 +315,7 @@ function onBack(e: MouseEvent) {
 
     <!-- STEP 2 (interest): personal information -->
     <form v-else-if="step === 'details'" id="interest-form" novalidate @submit.prevent="submitInterest">
-      <ContactDetailsForm :form="contactForm" />
+      <ContactDetailsForm :form="contactForm" referrer />
     </form>
 
     <!-- STEP 2 (direct): agreement -->
@@ -361,10 +366,6 @@ function onBack(e: MouseEvent) {
   gap: 24px;
   padding-top: 48px;
   padding-bottom: 96px;
-}
-
-.hint {
-  margin-bottom: 20px;
 }
 
 .field-error {

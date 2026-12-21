@@ -54,13 +54,16 @@ const products: ShowcaseItem[] = [
       <div class="hero__inner container">
         <div class="hero__copy">
           <p class="hero__eyebrow eyebrow">Your trusted real estate partner</p>
-          <h1 id="hero-title" class="hero__title display">
-            <span class="hide-mobile">Invest. Earn.<br />Own Property.</span>
-            <span class="hide-desktop">Invest, Earn,<br />Own Property.</span>
-          </h1>
-          <p class="hero__text">
-            Invest in vetted real estate with guaranteed buyback terms and up to 30% annual returns. We handle everything — you earn.
-          </p>
+          <!-- On mobile this wrapper is the frosted box behind the heading + text, so it always fits them. -->
+          <div class="hero__panel">
+            <h1 id="hero-title" class="hero__title display">
+              <span class="hide-mobile">Invest. Earn.<br />Own Property.</span>
+              <span class="hide-desktop">Invest, Earn,<br />Own Property.</span>
+            </h1>
+            <p class="hero__text">
+              Invest in vetted real estate with guaranteed buyback terms and up to 30% annual returns. We handle everything — you earn.
+            </p>
+          </div>
           <div class="hero__actions">
             <AppButton :to="auth.isAuthenticated ? '/buyback' : '/register'" class="hero__primary">Start Investing</AppButton>
             <AppButton variant="ghost" to="#products" class="hero__secondary hide-mobile">Explore Products</AppButton>
@@ -193,6 +196,23 @@ const products: ShowcaseItem[] = [
   }
 }
 
+/*
+ * Tablet / small laptop (768–1023px): the image column is up to 600px wide, which
+ * left the text ~136px at 768px — one word per line, buttons sliding under the image.
+ * Split the width evenly instead, and drop the desktop-sized 830px minimum height.
+ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    min-height: 0;
+  }
+
+  .hero__copy {
+    padding: 48px 0 48px 16px;
+  }
+}
+
 @media (max-width: 767px) {
   .hero {
     min-height: 500px;
@@ -209,7 +229,7 @@ const products: ShowcaseItem[] = [
 
   .hero__inner {
     position: relative;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 500px;
     padding-right: var(--gutter);
   }
@@ -227,24 +247,19 @@ const products: ShowcaseItem[] = [
     color: rgba(255, 255, 255, 0.4);
   }
 
-  .hero__title,
-  .hero__text {
-    position: relative;
-  }
-
-  .hero__copy::before {
-    content: '';
-    position: absolute;
-    inset: 120px var(--gutter) auto;
-    height: 215px;
+  /* Frosted box behind the heading + text. It wraps the real content, so it grows with
+     the text instead of sitting at fixed pixel coordinates (which the text spilled out of). */
+  .hero__panel {
+    margin-top: 12px;
+    padding: 16px;
     border-radius: var(--radius-lg);
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(2px);
   }
 
   .hero__title {
-    margin-top: 12px;
-    padding: 0 16px;
+    margin-top: 0;
+    padding: 0;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 2rem;
@@ -255,7 +270,7 @@ const products: ShowcaseItem[] = [
 
   .hero__text {
     margin-top: 12px;
-    padding: 0 16px;
+    padding: 0;
     font-size: var(--text-base);
     color: var(--color-inverse);
   }
@@ -284,7 +299,7 @@ const products: ShowcaseItem[] = [
 
 .testimonials__loading {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -299,7 +314,7 @@ const products: ShowcaseItem[] = [
   }
 
   .testimonials__loading {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

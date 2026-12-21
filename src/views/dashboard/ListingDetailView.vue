@@ -348,11 +348,11 @@ function open(i: number) {
 
 @media (max-width: 1023px) {
   .ld__hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ld__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ld__aside {
@@ -374,11 +374,11 @@ function open(i: number) {
   }
 
   .ld__photos {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ld__thumbs {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .ld__title {
@@ -386,7 +386,7 @@ function open(i: number) {
   }
 
   .ld__details {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .ld__detail,

@@ -96,6 +96,9 @@ withDefaults(defineProps<{ steps: string[]; current: number; compact?: boolean; 
   .stepper__line {
     width: 16px;
     margin: 0 8px;
+    /* On very narrow phones the connector lines give up space so the pills still fit. */
+    flex-shrink: 1;
+    min-width: 6px;
   }
 
   .stepper__pill {
@@ -106,6 +109,12 @@ withDefaults(defineProps<{ steps: string[]; current: number; compact?: boolean; 
 
   .stepper__num {
     font-size: 11px;
+  }
+
+  /* Figma (mobile checkout): the current step pill is lime green, not the dark brand green. */
+  .stepper:not(.stepper--compact) .is-current .stepper__pill {
+    border-color: var(--color-lime);
+    background: var(--color-lime);
   }
 
   /* Compact variant: numbered circles connected by lines (listing / onboarding mobile). */

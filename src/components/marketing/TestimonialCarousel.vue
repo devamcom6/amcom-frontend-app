@@ -127,9 +127,16 @@ onBeforeUnmount(stop)
   background: #6bb613;
 }
 
+/* Justified text in narrow tablet columns leaves big gaps between words — align left instead. */
+@media (max-width: 1023px) {
+  .carousel__quote {
+    text-align: left;
+  }
+}
+
 @media (max-width: 767px) {
   .carousel__track {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .carousel__card {
     padding: 24px;

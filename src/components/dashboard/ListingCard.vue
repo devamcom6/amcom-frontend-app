@@ -138,7 +138,7 @@ const STATUS_LABEL: Record<string, string> = { published: 'Verified ✓', pendin
 
 @media (max-width: 899px) {
   .lcard {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding: 16px;
   }
@@ -150,7 +150,7 @@ const STATUS_LABEL: Record<string, string> = { published: 'Verified ✓', pendin
   }
 
   .lcard__facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .lcard__more {

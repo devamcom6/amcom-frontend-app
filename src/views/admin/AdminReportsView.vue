@@ -132,7 +132,7 @@ const columnsFor = (cols: { key: string; label: string; format?: string }[]): Co
 
 @media (max-width: 767px) {
   .tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .export {
     margin-left: 0;

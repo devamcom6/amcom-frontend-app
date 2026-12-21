@@ -67,14 +67,16 @@ const reference = computed(() => (typeof route.query.ref === 'string' ? route.qu
   font-size: var(--text-sm);
 }
 
+/* Buttons sit side by side and share the width equally, but wrap onto
+   their own rows when the screen is too narrow for both labels. */
 .submitted__actions {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .submitted__actions :deep(.btn) {
+  flex: 1 1 0;
   min-height: 40px;
 }
 

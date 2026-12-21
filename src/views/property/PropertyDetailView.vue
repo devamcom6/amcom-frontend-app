@@ -448,7 +448,7 @@ function scrollRail(dir: 1 | -1) {
 
 @media (max-width: 1023px) {
   .pd__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -464,7 +464,7 @@ function scrollRail(dir: 1 | -1) {
   }
 
   .pd__gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pd__main {

@@ -343,11 +343,11 @@ const stepIndex = computed(() => (step.value === 'details' ? 0 : 1))
 }
 
 .lp__row--2 {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .lp__row--3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .lp__actions {
@@ -357,7 +357,7 @@ const stepIndex = computed(() => (step.value === 'details' ? 0 : 1))
 
 .lp__actions--split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   max-width: none;
 }
@@ -415,7 +415,7 @@ const stepIndex = computed(() => (step.value === 'details' ? 0 : 1))
 
 .confirm__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   width: 100%;
   margin-top: 12px;
@@ -464,7 +464,7 @@ const stepIndex = computed(() => (step.value === 'details' ? 0 : 1))
 
   .lp__row--2,
   .lp__row--3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 
