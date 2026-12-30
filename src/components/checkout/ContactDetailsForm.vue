@@ -3,23 +3,20 @@ import AppAlert from '@/components/base/AppAlert.vue'
 import AppInput from '@/components/base/AppInput.vue'
 import AppTextarea from '@/components/base/AppTextarea.vue'
 import type { FormApi } from '@/composables/useForm'
+import ReferrerFields from './ReferrerFields.vue'
 
 export interface ContactFormValues extends Record<string, unknown> {
   full_name: string
   email: string
   phone: string
   alt_phone: string
+  referrer_name: string
+  referrer_phone: string
   note: string
-  /** Only used when the `referrer` prop is on (buyback interest form). */
-  referrer_name?: string
-  referrer_phone?: string
 }
 
-/**
- * "Personal Information" step for interest submissions.
- * `referrer` shows the optional "Referrer's Name / Phone" fields from the Figma buyback design.
- */
-defineProps<{ form: FormApi<ContactFormValues>; referrer?: boolean }>()
+/** "Personal Information" step for interest submissions (buyback + capital investment). */
+defineProps<{ form: FormApi<ContactFormValues> }>()
 </script>
 
 <template>
@@ -68,27 +65,13 @@ defineProps<{ form: FormApi<ContactFormValues>; referrer?: boolean }>()
         @blur="form.touch('alt_phone')"
       />
     </div>
-    <div v-if="referrer" class="contact-form__row contact-form__row--referrer">
-      <AppInput
-        v-model="form.values.referrer_name"
-        label="Referrer's Name"
-        optional
-        placeholder="Enter Name"
-        size="lg"
-        :error="form.errors.referrer_name"
-        @blur="form.touch('referrer_name')"
-      />
-      <AppInput
-        v-model="form.values.referrer_phone"
-        label="Referrer's Phone"
-        optional
-        type="tel"
-        placeholder="Enter phone number"
-        size="lg"
-        :error="form.errors.referrer_phone"
-        @blur="form.touch('referrer_phone')"
-      />
-    </div>
+    <ReferrerFields
+      v-model:name="form.values.referrer_name"
+      v-model:phone="form.values.referrer_phone"
+      :name-error="form.errors.referrer_name"
+      :phone-error="form.errors.referrer_phone"
+      @blur="form.touch"
+    />
     <AppTextarea v-model="form.values.note" label="Note" optional placeholder="Enter note" :maxlength="1000" :error="form.errors.note" />
   </div>
 </template>
@@ -105,10 +88,8 @@ defineProps<{ form: FormApi<ContactFormValues>; referrer?: boolean }>()
   gap: 16px;
 }
 
-/* Phones: the referrer fields go one under the other (as in Figma) so their long labels don't wrap or misalign.
-   Only this row changes; the Phone / Alt phone row keeps its existing layout. */
 @media (max-width: 767px) {
-  .contact-form__row--referrer {
+  .contact-form__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
