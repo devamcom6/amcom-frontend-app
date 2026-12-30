@@ -211,7 +211,7 @@ const docs = computed(() => props.position.documents.filter((d) => d.status === 
   }
 
   .position__facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     padding-bottom: 0;
     border-bottom: 0;

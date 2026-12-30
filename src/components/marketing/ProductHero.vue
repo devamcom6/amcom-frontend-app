@@ -112,7 +112,7 @@ defineProps<{
   }
 
   .phero__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 

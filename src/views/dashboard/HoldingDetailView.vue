@@ -323,7 +323,7 @@ async function logMaintenance() {
 
 @media (max-width: 1023px) {
   .hd__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -351,7 +351,7 @@ async function logMaintenance() {
 
   .hd__facts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     margin-top: 0;
   }
@@ -371,7 +371,7 @@ async function logMaintenance() {
 
   .hd__table tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: 10px 0;
     border-bottom: 1px solid var(--color-border-subtle);
   }

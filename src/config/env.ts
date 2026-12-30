@@ -21,7 +21,7 @@ export const config = Object.freeze({
   apiTimeoutMs: int(env.VITE_API_TIMEOUT_MS, 20_000),
   useMockApi: bool(env.VITE_USE_MOCK_API, false),
   mockLatencyMs: int(env.VITE_MOCK_LATENCY_MS, 450),
-  supportEmail: env.VITE_SUPPORT_EMAIL || 'info@houvincity.com',
+  supportEmail: env.VITE_SUPPORT_EMAIL || 'admin@amcomglobal.com',
   supportPhone: env.VITE_SUPPORT_PHONE || '+234 707 469 3320',
   googleAuthEnabled: bool(env.VITE_GOOGLE_AUTH_ENABLED, false),
   isProduction: env.PROD,

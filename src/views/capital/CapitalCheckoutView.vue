@@ -394,7 +394,7 @@ function onBack(e: MouseEvent) {
 
 .box__tenures {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 

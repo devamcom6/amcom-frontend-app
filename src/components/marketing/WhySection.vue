@@ -88,7 +88,7 @@ withDefaults(
 
 @media (max-width: 899px) {
   .why__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 32px;
   }
 

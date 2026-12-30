@@ -14,10 +14,10 @@ const avatar = (alt: string): Media => ({
 export function seedHomeContent(): HomeContent {
   return {
     stats: [
-      { value: '15+', label: 'Years of Operating' },
-      { value: '1200+', label: 'Clients served' },
-      { value: '₦2B+', label: 'Value under management' },
-      { value: '500+', label: 'Properties listed and sold' },
+      { value: '5+', label: 'Years of Operating' },
+      { value: '500+', label: 'Clients served' },
+      { value: '₦700M+', label: 'Value under management' },
+      { value: '500+', label: 'Plots listed and sold' },
     ],
     testimonials: [
       { id: 1, quote: 'Amcom helped us find our dream family home with a smooth buying process. From viewing to closing, the team was responsive and transparent every step of the way.', author_name: 'Adaeze Okonkwo', author_title: 'Buyer at Palm Gardens Estate', avatar: avatar('Adaeze Okonkwo'), is_published: true },

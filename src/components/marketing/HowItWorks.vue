@@ -60,7 +60,7 @@ withDefaults(defineProps<{ title?: string; steps: { title: string; text: string 
 
 @media (max-width: 767px) {
   .how__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     margin-top: 28px;
   }

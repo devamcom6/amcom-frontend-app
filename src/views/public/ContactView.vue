@@ -58,7 +58,7 @@ async function send() {
         </p>
         <ul class="contact__channels" role="list">
           <li><AppIcon name="map-pin" /> <span>{{ COMPANY.address }}</span></li>
-          <li><AppIcon name="phone" /> <a :href="`tel:${COMPANY.phone.replace(/[^+\d]/g, '')}`">{{ COMPANY.phone }}</a></li>
+          <li v-for="phone in COMPANY.phones" :key="phone.tel"><AppIcon name="phone" /> <a :href="`tel:${phone.tel}`">{{ phone.label }}</a></li>
           <li><AppIcon name="mail" /> <a :href="`mailto:${COMPANY.email}`">{{ COMPANY.email }}</a></li>
         </ul>
       </div>
@@ -134,20 +134,20 @@ async function send() {
 
 .contact__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 
 @media (max-width: 899px) {
   .contact__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .contact__form {
     padding: 20px 16px;
   }
   .contact__row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

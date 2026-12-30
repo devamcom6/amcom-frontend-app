@@ -96,8 +96,9 @@ defineProps<{ items: ShowcaseItem[] }>()
 
 .showcase__actions {
   display: flex;
+  flex-wrap: wrap; /* the second link drops to a new line instead of running into the image */
   align-items: center;
-  gap: 28px;
+  gap: 12px 28px;
   margin-top: 32px;
 }
 
@@ -118,6 +119,13 @@ defineProps<{ items: ShowcaseItem[] }>()
 }
 
 @media (max-width: 1023px) {
+  /* The image column is up to 607px; on tablets that left the text ~100px wide.
+     Split each card 50/50 instead. */
+  .showcase__card,
+  .showcase__card.is-reversed {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   .showcase__copy {
     padding: 32px;
   }
@@ -143,7 +151,7 @@ defineProps<{ items: ShowcaseItem[] }>()
 
   .showcase__card,
   .showcase__card.is-reversed {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
 

@@ -186,7 +186,7 @@ const to = computed(() => ({ name: 'dashboard-holding', params: { id: props.hold
 
 @media (max-width: 899px) {
   .holding {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding: 16px;
   }
@@ -203,7 +203,7 @@ const to = computed(() => ({ name: 'dashboard-holding', params: { id: props.hold
 
   .holding__facts,
   .holding__facts--3 {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .holding__more {

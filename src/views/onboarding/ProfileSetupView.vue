@@ -363,7 +363,7 @@ const showSkip = ref(true)
 
 .setup__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -399,7 +399,7 @@ const showSkip = ref(true)
 
 @media (max-width: 899px) {
   .setup {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -423,11 +423,11 @@ const showSkip = ref(true)
 
 @media (max-width: 480px) {
   .setup__row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .setup__row:has(.control.is-locked) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 </style>

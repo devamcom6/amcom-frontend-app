@@ -311,7 +311,7 @@ async function payout() {
   }
 
   .detail__facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .detail__facts dt {

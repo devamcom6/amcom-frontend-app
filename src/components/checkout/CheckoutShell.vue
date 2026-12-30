@@ -101,7 +101,7 @@ const emit = defineEmits<{ back: [MouseEvent] }>()
 @media (max-width: 1023px) {
   .checkout__grid,
   .checkout__grid--wide-aside {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -139,7 +139,7 @@ const emit = defineEmits<{ back: [MouseEvent] }>()
     bottom: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     padding: 16px var(--gutter) calc(16px + env(safe-area-inset-bottom));
     background: var(--color-bg);

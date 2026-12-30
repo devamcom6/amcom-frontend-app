@@ -153,7 +153,7 @@ const err = (k: string) => errors.value[k]?.[0]
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -163,7 +163,7 @@ const err = (k: string) => errors.value[k]?.[0]
 
 .tenure {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 12px;
 }
@@ -181,7 +181,7 @@ const err = (k: string) => errors.value[k]?.[0]
 @media (max-width: 767px) {
   .grid,
   .tenure {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

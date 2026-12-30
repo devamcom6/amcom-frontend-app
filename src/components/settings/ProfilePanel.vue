@@ -233,7 +233,7 @@ async function onAvatar(e: Event) {
 
 @media (max-width: 767px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .span-2,
   .span-3 {

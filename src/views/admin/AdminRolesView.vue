@@ -211,7 +211,7 @@ async function save() {
 
 @media (max-width: 899px) {
   .roles {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .matrix__key {
     display: none;

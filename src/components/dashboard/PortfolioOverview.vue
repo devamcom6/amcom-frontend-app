@@ -106,7 +106,7 @@ const routeName = computed(() => (props.product === 'capital' ? 'dashboard-capit
 
 @media (max-width: 767px) {
   .portfolio__metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 

@@ -52,7 +52,7 @@ void load()
 <template>
   <div>
     <ProductHero
-      title="Invest in Land. Earn Up to 200% Returns."
+      title="Invest in Land. Earn Up to 100% Returns."
       description="Secure your wealth with contract-backed, land-asset investments. Choose flexible holding periods of 12, 24, or 36 months — with guaranteed buyback terms and legally documented returns."
       :image="heroImg"
       image-alt="Naira notes being planted into a square of farmland"
@@ -167,7 +167,7 @@ void load()
   }
 
   .estates__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     margin-top: 28px;
   }

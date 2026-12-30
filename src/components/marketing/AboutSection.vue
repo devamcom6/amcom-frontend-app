@@ -75,7 +75,8 @@ defineProps<{ stats?: { value: string; label: string }[]; loading?: boolean; hea
 .about__value {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 2.75rem;
+  /* Scales with screen width (32px on small phones → 44px on desktop) so "1200+" fits its card. */
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
   line-height: 1;
   color: var(--color-maroon);
 }
@@ -92,7 +93,7 @@ defineProps<{ stats?: { value: string; label: string }[]; loading?: boolean; hea
   }
 
   .about__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     padding-inline: var(--gutter);
   }

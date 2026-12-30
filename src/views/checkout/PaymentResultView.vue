@@ -224,7 +224,7 @@ function retryCheck() {
   }
 
   .result__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .result__panel :deep(.success__illus) {

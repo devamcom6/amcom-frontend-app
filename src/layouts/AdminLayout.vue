@@ -295,7 +295,7 @@ async function logout() {
 
 @media (max-width: 1023px) {
   .admin {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .admin__sidebar {
