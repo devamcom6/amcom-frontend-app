@@ -19,7 +19,7 @@ const { data: featured, loading, error, execute } = useAsync(() => propertyServi
 const paths = [
   {
     title: 'Looking for a Property?',
-    text: 'Browse verified listings across Nigeria. Whether you want to rent, lease, or buy filter by location, budget, and type to find your perfect match.',
+    text: 'Browse verified listings across Nigeria. Looking to buy? Filter by location, budget, and type to find your perfect match.',
     cta: 'Browse Properties',
     to: '/properties',
     image: pathFind,
@@ -27,7 +27,7 @@ const paths = [
   },
   {
     title: 'Have a Property to List?',
-    text: 'Register your property in minutes, pay a one-time listing fee, and let our team handle the rest - from inspection to finding qualified buyers or tenants.',
+    text: 'Register your property in minutes, pay a one-time listing fee, and let our team handle the rest - from inspection to finding qualified buyers.',
     cta: 'List Your Property',
     to: '/list-property',
     image: pathList,
@@ -36,10 +36,10 @@ const paths = [
 ]
 
 const steps = [
-  { title: 'Register Your Property', text: 'Fill in your property details - location, type, size, asking price or rent. Upload photos to attract the right buyers or tenants.' },
+  { title: 'Register Your Property', text: 'Fill in your property details - location, type, size, asking price. Upload photos to attract the right buyers.' },
   { title: 'Pay Registration Fee', text: 'A one-time flat fee covers inspection, verification, and marketing. No hidden charges, no commission on sale.' },
   { title: 'We Inspect & Verify', text: "Our team visits the property, verifies the details, and prepares it for listing. You'll receive the outcome via email." },
-  { title: 'We Find Your Match', text: 'Once approved, your property goes live. Our agents actively market it and connect you with serious buyers or tenants.' },
+  { title: 'We Find Your Match', text: 'Once approved, your property goes live. Our agents actively market it and connect you with serious buyers.' },
 ]
 
 const reasons = [
@@ -52,7 +52,7 @@ const reasons = [
 <template>
   <div>
     <ProductHero
-      title="Buy, Rent, Sell or Lease - All in One Place"
+      title="Buy or Sell - All in One Place"
       description="Whether you're looking for your next home or listing a property for the market, we make it seamless, secure, and stress-free."
       :image="heroImg"
       image-alt="Modern stone-clad villa with landscaped garden"

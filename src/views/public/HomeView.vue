@@ -34,7 +34,7 @@ const products: ShowcaseItem[] = [
   },
   {
     title: 'Property Management',
-    text: "Register a property, whether you're selling, renting, or leasing — Amcom takes it from there. Or browse Amcom-verified listings to find your next home or investment.",
+    text: "Register a property you're selling — Amcom takes it from there. Or browse Amcom-verified listings to find your next home or investment.",
     image: productProperty,
     imageAlt: 'Modern stone-clad villa with landscaped garden',
     actions: [

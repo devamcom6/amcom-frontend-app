@@ -17,8 +17,8 @@ const navActive = computed(() => [...route.matched].reverse().find((r) => r.meta
 
 const propertyLinks = [
   { to: '/property-management', label: 'Overview', description: 'How Amcom manages, lists and markets property' },
-  { to: '/properties', label: 'Browse properties', description: 'Verified listings to buy, rent or lease' },
-  { to: '/list-property', label: 'List your property', description: 'Register a property for sale, rent or lease' },
+  { to: '/properties', label: 'Browse properties', description: 'Verified listings to buy' },
+  { to: '/list-property', label: 'List your property', description: 'Register a property for sale' },
 ]
 
 const pmOpen = ref(false)
