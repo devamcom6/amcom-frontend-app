@@ -44,8 +44,11 @@ async function save() {
     ui.success('Settings saved')
   } catch (e) {
     const err = toApiError(e)
-    if (err.isValidation) errors.value = err.errors
-    else ui.apiError(err)
+    if (err.isValidation) {
+      errors.value = err.errors
+      // Nothing is saved when any field is rejected, so always say so: the field may be off-screen.
+      ui.error('Settings not saved', Object.values(err.errors)[0]?.[0] ?? err.message)
+    } else ui.apiError(err)
   } finally {
     saving.value = false
   }
@@ -53,6 +56,7 @@ async function save() {
 
 function discard() {
   if (data.value) draft.value = clone(data.value)
+  errors.value = {}
 }
 
 const err = (k: string) => errors.value[k]?.[0]
@@ -68,9 +72,9 @@ const err = (k: string) => errors.value[k]?.[0]
         <section class="panel">
           <h2 class="panel__title">General</h2>
           <div class="grid">
-            <AppInput v-model="draft.general.support_email" label="Support email" type="email" />
-            <AppInput v-model="draft.general.support_phone" label="Support phone" type="tel" />
-            <AppInput v-model="draft.general.office_address" label="Office address" class="full" />
+            <AppInput v-model="draft.general.support_email" label="Support email" type="email" :error="err('general.support_email')" />
+            <AppInput v-model="draft.general.support_phone" label="Support phone" type="tel" :error="err('general.support_phone')" />
+            <AppInput v-model="draft.general.office_address" label="Office address" class="full" :error="err('general.office_address')" />
             <AppToggle v-model="draft.general.maintenance_mode" class="full" label="Maintenance mode" description="Customers see a maintenance banner; payments and new orders are paused by the API." />
           </div>
         </section>
@@ -79,7 +83,7 @@ const err = (k: string) => errors.value[k]?.[0]
           <h2 class="panel__title">Fees</h2>
           <div class="grid">
             <AppCurrencyInput v-model="draft.fees.listing_fee" label="Listing registration fee" :error="err('fees.listing_fee')" />
-            <AppInput v-model.number="draft.fees.sale_service_fee_percent" label="Sale service fee (%)" type="number" inputmode="decimal" />
+            <AppInput v-model.number="draft.fees.sale_service_fee_percent" label="Sale service fee (%)" type="number" inputmode="decimal" :error="err('fees.sale_service_fee_percent')" />
           </div>
         </section>
 
@@ -87,10 +91,11 @@ const err = (k: string) => errors.value[k]?.[0]
           <h2 class="panel__title">Capital investment</h2>
           <div class="grid">
             <AppCurrencyInput v-model="draft.capital_investment.min_amount" label="Minimum amount" :error="err('capital_investment.min_amount')" />
-            <AppCurrencyInput v-model="draft.capital_investment.max_self_serve_amount" label="Max self-serve amount" hint="Above this, customers are asked to contact the team." />
+            <AppCurrencyInput v-model="draft.capital_investment.max_self_serve_amount" label="Max self-serve amount" hint="Above this, customers are asked to contact the team." :error="err('capital_investment.max_self_serve_amount')" />
             <AppSelect
               v-model="draft.capital_investment.checkout_mode"
               label="Checkout mode"
+              :error="err('capital_investment.checkout_mode')"
               :options="[
                 { value: 'direct', label: 'Sign agreement & pay online' },
                 { value: 'interest', label: 'Interest only (agent follow-up)' },
@@ -99,16 +104,16 @@ const err = (k: string) => errors.value[k]?.[0]
           </div>
           <h3 class="panel__sub">Tenures</h3>
           <div v-for="(t, i) in draft.capital_investment.tenures" :key="i" class="tenure">
-            <AppInput v-model.number="t.months" :label="`Tenure ${i + 1} (months)`" type="number" />
-            <AppInput v-model.number="t.roi_percent" label="Return (%)" type="number" inputmode="decimal" />
+            <AppInput v-model.number="t.months" :label="`Tenure ${i + 1} (months)`" type="number" :error="err(`capital_investment.tenures.${i}.months`)" />
+            <AppInput v-model.number="t.roi_percent" label="Return (%)" type="number" inputmode="decimal" :error="err(`capital_investment.tenures.${i}.roi_percent`)" />
           </div>
         </section>
 
         <section class="panel">
           <h2 class="panel__title">Notifications</h2>
           <div class="grid">
-            <AppInput v-model="draft.notifications.admin_alert_email" label="Operations alert email" type="email" hint="Receives new-order, failed-payment and listing alerts (sent via ZeptoMail)." />
-            <AppInput v-model.number="draft.notifications.send_maturity_reminders_days_before" label="Maturity reminder (days before)" type="number" />
+            <AppInput v-model="draft.notifications.admin_alert_email" label="Operations alert email" type="email" hint="Receives new-order, failed-payment and listing alerts (sent via ZeptoMail)." :error="err('notifications.admin_alert_email')" />
+            <AppInput v-model.number="draft.notifications.send_maturity_reminders_days_before" label="Maturity reminder (days before)" type="number" :error="err('notifications.send_maturity_reminders_days_before')" />
           </div>
         </section>
       </fieldset>
