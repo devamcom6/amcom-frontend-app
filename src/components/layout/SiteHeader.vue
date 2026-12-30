@@ -15,6 +15,24 @@ const route = useRoute()
 
 const navActive = computed(() => [...route.matched].reverse().find((r) => r.meta.nav)?.meta.nav)
 
+/*
+ * Phones only: the section you're in, shown next to the logo ("AMCOM | Buyback"), because the
+ * desktop links are hidden behind the menu button there. Uses the same `meta.nav` as the desktop
+ * underline, so inner pages (estate, checkout, property detail) keep their section's label.
+ * `short` is used on narrow phones (under 400px) so the label never pushes the menu button off screen.
+ */
+const SECTION_LABELS: Record<string, { full: string; short: string }> = {
+  buyback: { full: 'Buyback', short: 'Buyback' },
+  capital: { full: 'Capital investment', short: 'Capital' },
+  property: { full: 'Property management', short: 'Property' },
+  about: { full: 'About us', short: 'About' },
+  contact: { full: 'Contact us', short: 'Contact' },
+}
+const section = computed(() => {
+  const key = navActive.value ?? (route.name === 'about' || route.name === 'contact' ? route.name : undefined)
+  return key ? SECTION_LABELS[String(key)] : undefined
+})
+
 const propertyLinks = [
   { to: '/property-management', label: 'Overview', description: 'How Amcom manages, lists and markets property' },
   { to: '/properties', label: 'Browse properties', description: 'Verified listings to buy' },
@@ -41,6 +59,10 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
   <header class="header" :class="{ 'header--guest': !auth.isAuthenticated }">
     <div class="header__inner container">
       <AppLogo wordmark class="header__logo" />
+      <span v-if="section" class="header__section" aria-hidden="true">
+        <span class="header__section-full">{{ section.full }}</span>
+        <span class="header__section-short">{{ section.short }}</span>
+      </span>
 
       <nav class="header__nav" aria-label="Primary">
         <RouterLink to="/buyback" class="nav-link" :class="{ 'is-active': navActive === 'buyback' }">Buyback</RouterLink>
@@ -334,6 +356,71 @@ onBeforeUnmount(() => mobileOpen.value && unlockScroll())
 
   .header__logo {
     margin-left: 0;
+  }
+}
+
+/* Section label next to the logo: hidden by default, shown on phones only (see SECTION_LABELS). */
+.header__section {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Tighter spacing on phones so the label fits; the buttons stay pushed right by `margin-left: auto`. */
+  .header__inner {
+    gap: 12px;
+  }
+
+  .header__section {
+    display: block;
+    min-width: 0;
+    padding-left: 12px;
+    border-left: 1px solid var(--color-border-subtle);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header__section-short {
+    display: none;
+  }
+}
+
+/* Short label on narrow phones, and on every phone for logged-in visitors (their notification bell takes extra room). */
+@media (max-width: 399px) {
+  .header__section-full {
+    display: none;
+  }
+
+  .header__section-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 767px) {
+  .header:not(.header--guest) .header__section-full {
+    display: none;
+  }
+
+  .header:not(.header--guest) .header__section-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 359px) {
+  .header__section {
+    padding-left: 10px;
+    font-size: 14px;
+  }
+}
+
+/* Under 340px a logged-in header (logo + bell + menu) has no room left, so the label is hidden rather than cut off. */
+@media (max-width: 339px) {
+  .header:not(.header--guest) .header__section {
+    display: none;
   }
 }
 
