@@ -151,7 +151,7 @@ mock.get('/admin/estates', (ctx) => {
       available_plots: plots.filter((p) => p.status === 'available').length,
       reserved_plots: plots.filter((p) => p.status === 'reserved').length,
       sold_plots: plots.filter((p) => p.status === 'sold').length,
-      checkout_mode: e.checkout_mode,
+      checkout_mode: db.state.settings.capital_investment.checkout_mode,
       is_published: true,
     }
   })
