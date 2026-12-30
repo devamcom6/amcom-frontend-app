@@ -19,7 +19,7 @@ import { useCheckoutDraft } from '@/composables/useCheckoutDraft'
 import { useForm } from '@/composables/useForm'
 import { useIsMobile } from '@/composables/useMediaQuery'
 import { usePayment } from '@/composables/usePayment'
-import { buybackService } from '@/services/api'
+import { buybackService, capitalService } from '@/services/api'
 import { toApiError, type ApiError } from '@/services/http/errors'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
@@ -37,7 +37,15 @@ const ui = useUiStore()
 const isMobile = useIsMobile()
 const { pay, processing } = usePayment()
 
-const { data: estate, error: estateError, loading: estateLoading, execute: reloadEstate } = useAsync(() => buybackService.estate(props.slug))
+/**
+ * The admin "Checkout mode" setting covers buyback and capital investment, and is public on `/capital/plan`.
+ * An API that still reports a per-estate mode is overridden here whenever the setting is interest-only.
+ */
+async function loadEstate() {
+  const [e, plan] = await Promise.all([buybackService.estate(props.slug), capitalService.plan().catch(() => null)])
+  return plan?.checkout_mode === 'interest' ? { ...e, checkout_mode: plan.checkout_mode } : e
+}
+const { data: estate, error: estateError, loading: estateLoading, execute: reloadEstate } = useAsync(loadEstate)
 const { data: plots, loading: plotsLoading, execute: reloadPlots } = useAsync(() => buybackService.plots(props.slug))
 
 const { draft, clear: clearDraft } = useCheckoutDraft(`buyback.${props.slug}`, { plotIds: [] as number[], tenure: null as number | null })
@@ -135,6 +143,11 @@ async function continueFromPlot() {
     goStep('agreement', { order: order.id })
   } catch (e) {
     const err = toApiError(e)
+    if (err.code === 'checkout_mode_interest') {
+      // An admin switched the mode while this page was open.
+      await reloadEstate()
+      if (isInterest.value) return goStep('details')
+    }
     if (err.code === 'plot_unavailable') void reloadPlots()
     if (err.isValidation && (err.fieldError('referrer_name') || err.fieldError('referrer_phone'))) {
       referrerErrors.referrer_name = err.fieldError('referrer_name') ?? null
@@ -216,10 +229,16 @@ async function loadOrder() {
 }
 
 watch(
-  [step, orderId],
-  ([s, id]) => {
-    if ((s === 'agreement' || s === 'payment') && !id) return goStep('plot')
-    if (s === 'agreement' || s === 'payment') void loadOrder()
+  [step, orderId, () => estate.value?.checkout_mode],
+  ([s, id, mode]) => {
+    if (!mode) return // wait until we know which flow applies
+    const isOrderStep = s === 'agreement' || s === 'payment'
+    // Steps of the other flow are unreachable, including from old links and open tabs.
+    if (mode === 'interest' ? isOrderStep : s === 'details' || (isOrderStep && !id)) {
+      void router.replace({ query: { ...route.query, step: undefined, order: undefined } })
+      return
+    }
+    if (isOrderStep) void loadOrder()
   },
   { immediate: true },
 )

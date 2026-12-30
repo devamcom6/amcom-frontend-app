@@ -88,19 +88,27 @@ const err = (k: string) => errors.value[k]?.[0]
         </section>
 
         <section class="panel">
-          <h2 class="panel__title">Capital investment</h2>
+          <h2 class="panel__title">Checkout</h2>
           <div class="grid">
-            <AppCurrencyInput v-model="draft.capital_investment.min_amount" label="Minimum amount" :error="err('capital_investment.min_amount')" />
-            <AppCurrencyInput v-model="draft.capital_investment.max_self_serve_amount" label="Max self-serve amount" hint="Above this, customers are asked to contact the team." :error="err('capital_investment.max_self_serve_amount')" />
             <AppSelect
               v-model="draft.capital_investment.checkout_mode"
               label="Checkout mode"
+              class="full"
+              hint="Applies to buyback and capital investment."
               :error="err('capital_investment.checkout_mode')"
               :options="[
                 { value: 'direct', label: 'Sign agreement & pay online' },
                 { value: 'interest', label: 'Interest only (agent follow-up)' },
               ]"
             />
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__title">Capital investment</h2>
+          <div class="grid">
+            <AppCurrencyInput v-model="draft.capital_investment.min_amount" label="Minimum amount" :error="err('capital_investment.min_amount')" />
+            <AppCurrencyInput v-model="draft.capital_investment.max_self_serve_amount" label="Max self-serve amount" hint="Above this, customers are asked to contact the team." :error="err('capital_investment.max_self_serve_amount')" />
           </div>
           <h3 class="panel__sub">Tenures</h3>
           <div v-for="(t, i) in draft.capital_investment.tenures" :key="i" class="tenure">

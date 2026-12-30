@@ -29,7 +29,7 @@ mock.get('/estates', ({ query }) => {
 mock.get('/estates/:slug', ({ params }) => {
   const estate = db.estates.find((e) => e.slug === params.slug)
   if (!estate) fail(404, 'Estate not found.', 'not_found')
-  return ok({ ...estate, available_plots: db.plotsFor(estate.id).filter((p) => p.status === 'available').length })
+  return ok({ ...estate, checkout_mode: db.state.settings.capital_investment.checkout_mode, available_plots: db.plotsFor(estate.id).filter((p) => p.status === 'available').length })
 })
 
 mock.get('/estates/:slug/plots', ({ params, query }) => {
@@ -85,7 +85,7 @@ mock.post('/buyback/orders', (ctx) => {
   validate(ctx.body, { estate_id: ['required'], plot_ids: ['required'], tenure_months: ['required'] })
   const estate = db.estates.find((e) => e.id === Number(ctx.body.estate_id))
   if (!estate) fail(404, 'Estate not found.')
-  if (estate.checkout_mode !== 'direct') fail(422, 'This estate only accepts expressions of interest.', 'checkout_mode_interest')
+  if (db.state.settings.capital_investment.checkout_mode !== 'direct') fail(422, 'Plots are currently sold through our agents. Please submit your interest instead.', 'checkout_mode_interest')
   const plotIds = (ctx.body.plot_ids as number[]).map(Number)
   const quote = buybackQuote(estate.id, plotIds, Number(ctx.body.tenure_months))
   const plots = db.plotsFor(estate.id).filter((p) => plotIds.includes(p.id))
